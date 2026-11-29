@@ -90,11 +90,12 @@ export function ThemeToggle() {
   const domTheme = useSyncExternalStore(noSubscribe, readDomTheme, () => "");
   const [picked, setTheme] = useState<string | null>(null);
   const theme = picked ?? domTheme;
-  // White is the default; dark only when the user picked it.
+  // White is the default; pure black Night when the user picked dark.
   const isDark = theme === "dark";
   const flip = () => {
     const next = isDark ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#000000" : "#ffffff");
     try {
       localStorage.setItem("utf-theme", next);
     } catch {
@@ -103,8 +104,14 @@ export function ThemeToggle() {
     setTheme(next);
   };
   return (
-    <button onClick={flip} className="grid size-9 place-items-center rounded-xl text-muted transition hover:bg-card-hover hover:text-fg" title="Toggle theme">
-      {isDark ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
+    <button
+      type="button"
+      onClick={flip}
+      className="grid size-9 place-items-center rounded-xl border border-line bg-bg-soft text-muted transition hover:bg-card-hover hover:text-fg"
+      aria-label={isDark ? "Switch to light theme" : "Switch to night theme"}
+      title={isDark ? "Switch to Light theme" : "Switch to Night theme (Pure black)"}
+    >
+      {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
 }

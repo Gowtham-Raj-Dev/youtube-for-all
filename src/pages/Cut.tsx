@@ -5,6 +5,7 @@ import { Spinner, useToast } from "../components/ui";
 import { useUser } from "../lib/auth";
 import { useSettings } from "../lib/settings";
 import { newItemId, saveItem, type Item } from "../lib/items";
+import { clipInfo } from "../lib/clip-store";
 import { rememberMemoryFile } from "../lib/uploads";
 import { parseTags } from "../lib/meta";
 import { VIDEOCUT_URL, type CutClip } from "../components/VideoCutModal";
@@ -75,6 +76,7 @@ export function StudioFrame({ partner }: { partner: StudioPartner }) {
           let desc = (c.description ?? "").trim();
           if (d.descriptionFooter.trim()) desc = `${desc}\n\n${d.descriptionFooter.trim()}`.trim();
           if (kind === "short" && d.addShortsTag && !/#shorts\b/i.test(`${c.title} ${desc}`)) desc = `${desc}\n\n#Shorts`.trim();
+          const info = await clipInfo(c.file).catch(() => null);
           const id = newItemId();
           const item: Item = {
             kind,
@@ -89,16 +91,16 @@ export function StudioFrame({ partner }: { partner: StudioPartner }) {
             id,
             status: "draft",
             youtubeId: null,
-            file: { name: c.file.name, size: c.file.size, type: c.file.type, storage: "drive", path: "" },
+            file: { name: c.file.name, size: c.file.size, type: c.file.type, storage: "local", path: "" },
             thumb: null,
+            durationSec: info?.durationSec ?? null,
             error: null,
             createdAt: now + i,
             updatedAt: now,
             uploadedAt: null,
           };
           rememberMemoryFile(id, c.file, null);
-          // The write lands in the local cache at once (Ready to Post shows it); the server copy syncs in the background.
-          saveItem(user.uid, item).catch((err) => toast("error", `Could not save “${item.title}”: ${(err as Error).message}`));
+          await saveItem(user.uid, item).catch((err) => toast("error", `Could not save “${item.title}”: ${(err as Error).message}`));
           setSaving({ done: i + 1, total: clips.length });
           await new Promise((r) => setTimeout(r, 120));
         }

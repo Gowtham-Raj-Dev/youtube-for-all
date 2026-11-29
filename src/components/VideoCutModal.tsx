@@ -11,7 +11,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Scissors, X } from "lucide-react";
 import { Spinner } from "./ui";
 
-export const VIDEOCUT_URL: string = import.meta.env.VITE_VIDEOCUT_URL || "https://videocut.codelove.in";
+const isLocalHost = typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+export const VIDEOCUT_URL: string = import.meta.env.VITE_VIDEOCUT_URL || (isLocalHost ? "http://localhost:3001" : "https://videocut.codelove.in");
 const VIDEOCUT_ORIGIN = new URL(VIDEOCUT_URL).origin;
 
 export type CutClip = { file: File; title: string; description?: string };
@@ -38,13 +39,17 @@ const isAllowedVideoCutOrigin = (origin: string) => {
   );
 };
 
-export const VIDEOMAKER_URL: string = import.meta.env.VITE_VIDEOMAKER_URL || "https://videomaker.codelove.in";
+export const VIDEOMAKER_URL: string = import.meta.env.VITE_VIDEOMAKER_URL || (isLocalHost ? "http://localhost:3010" : "https://videomaker.codelove.in");
+const VIDEOMAKER_ORIGIN = new URL(VIDEOMAKER_URL).origin;
 
 /** Sites that may open UTubeFlow and send it videos ("Send to UTubeFlow"), with their message prefix. */
 const OPENER_PARTNERS: Array<{ name: string; origin: string; prefix: string }> = [
   { name: "VideoCut", origin: VIDEOCUT_ORIGIN, prefix: "videocut" },
-  { name: "Video Maker", origin: new URL(VIDEOMAKER_URL).origin, prefix: "videomaker" },
+  { name: "Video Maker", origin: VIDEOMAKER_ORIGIN, prefix: "videomaker" },
 ];
+
+const isPartnerOrigin = (partner: { origin: string }, origin: string) =>
+  origin === partner.origin || /^http:\/\/(localhost|127\.0\.0\.1):30\d\d$/.test(origin);
 
 // Clips that arrived on the other upload page (Shorts vs long videos); the right page picks them up on mount.
 let pendingClips: CutClip[] | null = null;
@@ -72,14 +77,14 @@ export function useVideoCutOpener(kind: "short" | "video", onClips: (clips: CutC
     if (!opener) return;
 
     const onMessage = (e: MessageEvent) => {
-      const partner = OPENER_PARTNERS.find((p) => p.origin === e.origin);
+      const partner = OPENER_PARTNERS.find((p) => isPartnerOrigin(p, e.origin));
       if (!partner || e.source !== opener) return;
       const data = e.data as { type?: string; kind?: unknown; clips?: IncomingClip[] };
       if (data?.type === `${partner.prefix}:linked`) {
         setLinked(partner.name);
       } else if (data?.type === `${partner.prefix}:clips` && Array.isArray(data.clips)) {
         const clips = toCutClips(data.clips);
-        opener.postMessage({ type: "utubeflow:received", count: clips.length }, partner.origin);
+        opener.postMessage({ type: "utubeflow:received", count: clips.length }, e.origin);
         if (!clips.length) return;
         const target = data.kind === "short" || data.kind === "video" ? data.kind : kind;
         if (target === kind) {

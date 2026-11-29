@@ -19,8 +19,10 @@ import {
 } from "lucide-react";
 import { useUser } from "../lib/auth";
 import { useSettings } from "../lib/settings";
+import { useYouTube } from "../lib/youtube-context";
+import { useAutopilot } from "../lib/autopilot-context";
 import { patchItem, removeItem, useItems, type Item } from "../lib/items";
-import { getMemoryFile } from "../lib/uploads";
+import { getMemoryFile, useUploads } from "../lib/uploads";
 import { clipInfo, getClip, putClip, useClipsVersion } from "../lib/clip-store";
 import { readSavedLook, readTarget } from "../lib/studio-prefs";
 import { SHAPE_SIZE } from "../lib/clip-look";
@@ -331,6 +333,9 @@ function ReadyCard({
 export default function ReadyPage() {
   const user = useUser();
   const { settings } = useSettings();
+  const yt = useYouTube();
+  const autopilot = useAutopilot();
+  const uploads = useUploads();
   const { items } = useItems(user.uid);
   const toast = useToast();
   const navigate = useNavigate();
@@ -369,60 +374,90 @@ export default function ReadyPage() {
     else setSelectedIds(new Set());
   };
 
-  // Post single video to queue
-  const postSingleToQueue = async (item: Item) => {
+  // Schedule & upload videos (via Autopilot if configured, or direct browser upload to YouTube).
+  const scheduleDrafts = async (targets: Item[]) => {
+    if (!targets.length) return;
+    if (!navigator.onLine) return toast("error", "You're offline. Connect to the internet and try again.");
+    if (!settings.youtubeClientId) return toast("error", "Connect YouTube in Settings first so your videos can be scheduled.");
+    const entries = targets.map((it) => ({ item: it, mem: getMemoryFile(it.id) }));
+    const missing = entries.find((e) => !e.mem?.video);
+    if (missing) return toast("error", `Video file for “${missing.item.title}” is missing in this browser. Delete it and add again.`);
+
     setBusy(true);
     try {
-      const freeSlots = nextFreeSlots(settings.slots, items, 1);
-      const publishAt = item.publishAt || freeSlots[0] || Date.now() + 3600_000;
-      await patchItem(user.uid, item.id, {
-        status: "queued",
-        publishAt,
-        updatedAt: Date.now(),
-      });
+      const viaAutopilot = Boolean(autopilot.config);
+      await (viaAutopilot ? yt.ensureDriveToken() : yt.ensureToken());
+      const freeSlots = nextFreeSlots(settings.slots, items, entries.length);
+      const assigned = entries.map((e, i) => ({
+        ...e,
+        publishAt: e.item.publishAt && e.item.publishAt > Date.now() + 2 * 60_000 ? e.item.publishAt : (freeSlots[i] ?? Date.now() + 3600_000 * (i + 1)),
+      }));
+
+      if (viaAutopilot) {
+        const list = assigned.map(({ item, mem, publishAt }) => {
+          const videoName = item.file?.name || `${item.title || "video"}.mp4`;
+          const video = new File([mem!.video], videoName, { type: item.file?.type || mem!.video.type || "video/mp4" });
+          const thumb = mem?.thumb ? new File([mem.thumb], "thumb.jpg", { type: mem.thumb.type || "image/jpeg" }) : null;
+          return {
+            base: {
+              kind: item.kind,
+              title: item.title,
+              description: item.description,
+              tags: item.tags,
+              categoryId: item.categoryId,
+              privacy: item.privacy,
+              madeForKids: item.madeForKids,
+              notifySubscribers: item.notifySubscribers,
+              publishAt,
+            },
+            video,
+            thumb,
+          };
+        });
+        for (const { item } of assigned) await removeItem(user.uid, item.id);
+        uploads.startAutopilotBatch(list);
+      } else {
+        uploads.startYouTubeBatch(
+          assigned.map(({ item, mem, publishAt }) => ({
+            item: {
+              ...item,
+              status: "queued",
+              publishAt,
+              file: item.file ? { ...item.file, storage: "local", path: "" } : null,
+              error: null,
+              updatedAt: Date.now(),
+            },
+            video: mem!.video,
+            thumb: mem?.thumb ?? null,
+          })),
+        );
+      }
+
       setSelectedIds((prev) => {
         const next = new Set(prev);
-        next.delete(item.id);
+        for (const it of targets) next.delete(it.id);
         return next;
       });
-      toast("ok", `“${item.title}” moved to Scheduled Queue for ${fmtDateTime(publishAt)}!`);
-    } catch (e: any) {
-      toast("error", e.message || "Failed to schedule item");
+      toast("ok", `Uploading & scheduling ${assigned.length} video${assigned.length > 1 ? "s" : ""} (first slot ${fmtDateTime(assigned[0].publishAt)}).`);
+      navigate("/queue");
+    } catch (e: unknown) {
+      toast("error", (e as Error).message || "Failed to schedule");
     } finally {
       setBusy(false);
     }
   };
 
+  // Post single video to queue
+  const postSingleToQueue = (item: Item) => scheduleDrafts([item]);
+
   // Bulk Post to Queue
-  const postSelectedToQueue = async () => {
+  const postSelectedToQueue = () => {
     const targets = readyItems.filter((i) => selectedIds.has(i.id));
     if (!targets.length) {
       toast("error", "Please select at least one video to post to the queue.");
       return;
     }
-
-    setBusy(true);
-    try {
-      const freeSlots = nextFreeSlots(settings.slots, items, targets.length);
-
-      for (let i = 0; i < targets.length; i++) {
-        const item = targets[i];
-        const publishAt = item.publishAt || freeSlots[i] || Date.now() + 3600_000 * (i + 1);
-        await patchItem(user.uid, item.id, {
-          status: "queued",
-          publishAt,
-          updatedAt: Date.now(),
-        });
-      }
-
-      toast("ok", `Successfully posted ${targets.length} video${targets.length > 1 ? "s" : ""} to Scheduled Queue!`);
-      setSelectedIds(new Set());
-      navigate("/queue");
-    } catch (e: any) {
-      toast("error", e.message || "Failed to post to queue");
-    } finally {
-      setBusy(false);
-    }
+    return scheduleDrafts(targets);
   };
 
   // Delete single video

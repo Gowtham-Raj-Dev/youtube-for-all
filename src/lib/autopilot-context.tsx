@@ -97,7 +97,7 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
       setStatus(st);
       const byId = new Map(rows.map((r) => [r.id, r]));
       for (const it of itemsRef.current) {
-        if (it.file?.storage !== "drive" || !["queued", "uploading", "failed"].includes(it.status)) continue;
+        if (it.file?.storage !== "drive" || !it.file.path || !["queued", "uploading", "failed"].includes(it.status)) continue;
         const row = byId.get(it.id);
         if (!row) {
           if (it.status === "queued") await patchItem(user.uid, it.id, { status: "failed", error: "Not found in the Autopilot queue. Delete it and add the video again." });
@@ -169,7 +169,7 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
   const edit = useCallback(
     async (item: Item, patch: Partial<Item>) => {
       const next = { ...item, ...patch, status: "queued" as const, error: null };
-      if (config && item.file?.storage === "drive") {
+      if (config && item.file?.storage === "drive" && item.file.path) {
         const token = await yt.ensureDriveToken();
         await updateQueueRow(token, config, next);
       }
@@ -180,7 +180,7 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
 
   const remove = useCallback(
     async (item: Item) => {
-      if (config && item.file?.storage === "drive") {
+      if (config && item.file?.storage === "drive" && item.file.path) {
         const token = await yt.ensureDriveToken();
         await deleteQueueRow(token, config, item.id);
         await trashDriveFile(token, item.file.path);

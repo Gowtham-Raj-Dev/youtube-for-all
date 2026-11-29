@@ -224,7 +224,7 @@ export default function UploadPage({ kind }: { kind: ItemKind }) {
             name: e.file.name,
             size: e.file.size,
             type: e.file.type,
-            storage: "drive",
+            storage: "local",
             path: "",
           },
           thumb: null,

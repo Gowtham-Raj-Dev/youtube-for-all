@@ -43,9 +43,12 @@ import {
   useToast,
 } from "../components/ui";
 
+/** True only when the file was genuinely uploaded to Google Drive for Autopilot. */
+const isOnDrive = (item: Item) => item.file?.storage === "drive" && Boolean(item.file.path);
+
 /** An "uploading" item with no live job in this tab, untouched for a while, was interrupted. */
 function effectiveStatus(item: Item, jobs: Record<string, Job>) {
-  if (item.status === "uploading" && !jobs[item.id] && item.file?.storage !== "drive" && Date.now() - item.updatedAt > 2 * 60_000) return "failed" as const;
+  if (item.status === "uploading" && !jobs[item.id] && !isOnDrive(item) && Date.now() - item.updatedAt > 2 * 60_000) return "failed" as const;
   return item.status;
 }
 
@@ -81,7 +84,7 @@ function EditDialog({ item, onClose }: { item: Item; onClose: () => void }) {
       }
       await patchItem(user.uid, item.id, patch);
 
-      if (item.file?.storage === "drive" && autopilot.config) {
+      if (isOnDrive(item) && autopilot.config) {
         try {
           await autopilot.edit(item, { title: title.trim(), description, tags: tagList, publishAt });
         } catch (apErr) {
@@ -135,7 +138,7 @@ export default function Queue() {
   const { settings } = useSettings();
   const yt = useYouTube();
   const autopilot = useAutopilot();
-  const { jobs, run } = useUploads();
+  const { jobs, run, startYouTubeBatch, startAutopilotBatch } = useUploads();
   const { items, loading } = useItems(user.uid);
   const toast = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -193,7 +196,7 @@ export default function Queue() {
     const mem = getMemoryFile(item.id);
     try {
       await yt.ensureToken();
-      if (!mem && item.file?.storage === "drive") await yt.ensureDriveToken();
+      if (!mem && isOnDrive(item)) await yt.ensureDriveToken();
     } catch (e) {
       return toast("error", (e as Error).message);
     } finally {
@@ -213,7 +216,7 @@ export default function Queue() {
     if (!confirm(`Delete “${item.title}”?`)) return;
     setDeleting(item.id);
     try {
-      if (item.file?.storage === "drive" && item.status !== "draft") await autopilot.remove(item);
+      if (isOnDrive(item) && item.status !== "draft") await autopilot.remove(item);
       else await removeItem(user.uid, item.id);
       setSelectedDraftIds((s) => {
         const n = new Set(s);
@@ -241,30 +244,72 @@ export default function Queue() {
     else setSelectedDraftIds(new Set());
   };
 
-  // Move selected ready-to-post drafts to active queue
+  // Move selected ready-to-post drafts to active queue and start uploading/scheduling
   const sendDraftsToQueue = async () => {
     const selected = readyItems.filter((i) => selectedDraftIds.has(i.id));
     if (!selected.length) return toast("error", "Select at least one video to send to queue.");
+    if (!navigator.onLine) return toast("error", "You're offline. Connect to the internet and try again.");
+    if (!settings.youtubeClientId) return toast("error", "Connect YouTube in Settings first so your videos can be scheduled.");
+
+    const entries = selected.map((it) => ({ item: it, mem: getMemoryFile(it.id) }));
+    const missing = entries.find((e) => !e.mem?.video);
+    if (missing) return toast("error", `Video file for “${missing.item.title}” is missing in this browser. Delete it and add again.`);
 
     setSchedulingDrafts(true);
     try {
-      const freeSlots = nextFreeSlots(settings.slots, items, selected.length);
+      const viaAutopilot = Boolean(autopilot.config);
+      await (viaAutopilot ? yt.ensureDriveToken() : yt.ensureToken());
+      const freeSlots = nextFreeSlots(settings.slots, items, entries.length);
+      const assigned = entries.map((e, i) => ({
+        ...e,
+        publishAt: e.item.publishAt && e.item.publishAt > Date.now() + 2 * 60_000 ? e.item.publishAt : (freeSlots[i] ?? Date.now() + 3600_000 * (i + 1)),
+      }));
 
-      for (let i = 0; i < selected.length; i++) {
-        const item = selected[i];
-        const publishAt = freeSlots[i] ?? Date.now() + 3600_000 * (i + 1);
-        await patchItem(user.uid, item.id, {
-          status: "queued",
-          publishAt,
-          updatedAt: Date.now(),
+      if (viaAutopilot) {
+        const list = assigned.map(({ item, mem, publishAt }) => {
+          const videoName = item.file?.name || `${item.title || "video"}.mp4`;
+          const video = new File([mem!.video], videoName, { type: item.file?.type || mem!.video.type || "video/mp4" });
+          const thumb = mem?.thumb ? new File([mem.thumb], "thumb.jpg", { type: mem.thumb.type || "image/jpeg" }) : null;
+          return {
+            base: {
+              kind: item.kind,
+              title: item.title,
+              description: item.description,
+              tags: item.tags,
+              categoryId: item.categoryId,
+              privacy: item.privacy,
+              madeForKids: item.madeForKids,
+              notifySubscribers: item.notifySubscribers,
+              publishAt,
+            },
+            video,
+            thumb,
+          };
         });
+        for (const { item } of assigned) await removeItem(user.uid, item.id);
+        startAutopilotBatch(list);
+      } else {
+        startYouTubeBatch(
+          assigned.map(({ item, mem, publishAt }) => ({
+            item: {
+              ...item,
+              status: "queued",
+              publishAt,
+              file: item.file ? { ...item.file, storage: "local", path: "" } : null,
+              error: null,
+              updatedAt: Date.now(),
+            },
+            video: mem!.video,
+            thumb: mem?.thumb ?? null,
+          })),
+        );
       }
 
-      toast("ok", `Moved ${selected.length} video${selected.length > 1 ? "s" : ""} to Scheduled Queue!`);
+      toast("ok", `Uploading & scheduling ${assigned.length} video${assigned.length > 1 ? "s" : ""}!`);
       setSelectedDraftIds(new Set());
       setTab("queue");
-    } catch (err: any) {
-      toast("error", err.message);
+    } catch (err: unknown) {
+      toast("error", (err as Error).message || "Failed to schedule drafts");
     } finally {
       setSchedulingDrafts(false);
     }
@@ -548,7 +593,7 @@ export default function Queue() {
                 {waiting.map((item) => {
                   const job = jobs[item.id];
                   const status = effectiveStatus(item, jobs);
-                  const onDrive = item.file?.storage === "drive";
+                  const onDrive = isOnDrive(item);
                   const missing = !onDrive && !hasMemoryFile(item.id);
                   return (
                     <li key={item.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">

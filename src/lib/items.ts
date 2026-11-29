@@ -30,8 +30,8 @@ export type StoredFile = {
   name: string;
   size: number;
   type: string;
-  storage: "drive";
-  /** Google Drive file id. */
+  storage: "drive" | "local";
+  /** Google Drive file id (empty when stored in this browser's IndexedDB). */
   path: string;
 };
 

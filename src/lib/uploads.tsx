@@ -128,7 +128,7 @@ export function UploadsProvider({ children }: { children: ReactNode }) {
       const ctrl = new AbortController();
       aborts.current.set(item.id, ctrl);
       setJob(item.id, { itemId: item.id, title: item.title, phase: "preparing", progress: 0 });
-      const fromDrive = !memoryFiles.has(item.id) && item.file?.storage === "drive";
+      const fromDrive = !memoryFiles.has(item.id) && item.file?.storage === "drive" && Boolean(item.file.path);
       let token = "";
       let driveToken = "";
       try {

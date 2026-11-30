@@ -60,6 +60,7 @@ const NAV = [
   ["Autopilot", "/#autopilot"],
   ["FAQ", "/#faq"],
   ["Channels", "/channels"],
+  ["Community", "/community"],
 ];
 
 /** Fixed, glassy top bar for the public pages. Pages add `pt-16` (its height) themselves. */
@@ -143,6 +144,7 @@ export function SiteFooter() {
               <li><Link to="/about" className="text-muted hover:text-fg">About</Link></li>
               <li><Link to="/privacy" className="text-muted hover:text-fg">Privacy</Link></li>
               <li><Link to="/terms" className="text-muted hover:text-fg">Terms</Link></li>
+              <li><Link to="/community" className="text-muted hover:text-fg">Community</Link></li>
               <li><Link to="/contact" className="text-muted hover:text-fg">Contact</Link></li>
             </ul>
           </div>

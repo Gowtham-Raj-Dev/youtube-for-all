@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { AuthProvider, useAuth } from "./lib/auth";
 import { SettingsProvider } from "./lib/settings";
@@ -23,6 +24,7 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Community from "./pages/Community";
 import Admin from "./pages/Admin";
 import Channels from "./pages/Channels";
 
@@ -74,12 +76,39 @@ function Seo() {
   return null;
 }
 
+function RouteScrollReset() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+  useLayoutEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
+      return () => cancelAnimationFrame(raf);
+    }
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    html.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const raf = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      html.style.scrollBehavior = prev;
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, hash]);
+  return null;
+}
+
 export default function App() {
   if (!firebaseConfigured) return <NotConfigured />;
   return (
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter basename={BASENAME}>
+          <RouteScrollReset />
           <Seo />
           <Routes>
             <Route path="/" element={<Home />} />
@@ -88,6 +117,7 @@ export default function App() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/community" element={<Community />} />
             <Route path="/channels" element={<Channels />} />
             <Route element={<RequireAuth />}>
               <Route element={<Layout />}>

@@ -133,6 +133,13 @@
           "p": "To delete your UTubeFlow data, or to report copyright problems or abuse, email support@codelove.in from the Google account connected to your channel."
         }
       ]
+    },
+    "/community": {
+      "title": "Community Messages | UTubeFlow — Feedback & Ideas",
+      "description": "Share feedback, YouTube scheduling ideas, or bug reports on the UTubeFlow community page and get replies from Gowtham.",
+      "h1": "UTubeFlow Community Messages",
+      "body": "Share feature suggestions, feedback, and bug reports for UTubeFlow. Replies from Gowtham appear directly on this page.",
+      "more": []
     }
   }
 }

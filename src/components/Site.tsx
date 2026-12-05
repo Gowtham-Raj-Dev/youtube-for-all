@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowUpRight, Box, Clapperboard, Download, Film, Gamepad2, Globe, Images, Link2, Menu, RefreshCw, Scissors, Smartphone, Sparkles, User, X } from "lucide-react";
+import { ArrowUpRight, Box, Clapperboard, Download, Film, Gamepad2, Gauge, Globe, Images, Link2, Menu, RefreshCw, Scissors, Smartphone, Sparkles, User, X } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { HeartButton } from "./HeartButton";
 import { ContactLinks } from "./ContactLinks";
@@ -25,6 +25,8 @@ export const PLATFORMS = [
   { name: "VOLTARC Arcade", text: "3,000+ instant HTML5 & 3D browser games", href: "https://voltarc.codelove.in", icon: Gamepad2 },
   { name: "Satisfying Video Maker", text: "Physics simulations & ASMR video studio", href: "https://satisfying-video-maker.codelove.in", icon: Sparkles },
   { name: "ILoveConvert", text: "Free online file, image & developer tools", href: "https://iloveconvert.codelove.in", icon: RefreshCw },
+  { name: "Webly – Website Tools", text: "Free website tools: analytics, SEO audit & site checks", href: "https://webly.codelove.in", icon: Gauge },
+  { name: "Minisites – Small Website", text: "Free small website builder", href: "https://minisites.codelove.in", icon: Globe },
 ];
 
 export function CodeLoveLogo({ className }: { className?: string }) {

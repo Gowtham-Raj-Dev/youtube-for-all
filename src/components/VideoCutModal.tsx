@@ -53,10 +53,11 @@ const isPartnerOrigin = (partner: { origin: string }, origin: string) =>
 
 // Clips that arrived on the other upload page (Shorts vs long videos); the right page picks them up on mount.
 let pendingClips: CutClip[] | null = null;
-export const takePendingVideoCutClips = (): CutClip[] | null => {
+let pendingFrom = "VideoCut";
+export const takePendingVideoCutClips = (): { clips: CutClip[]; from: string } | null => {
   const p = pendingClips;
   pendingClips = null;
-  return p;
+  return p ? { clips: p, from: pendingFrom } : null;
 };
 
 /**
@@ -68,7 +69,7 @@ export const takePendingVideoCutClips = (): CutClip[] | null => {
  *   here     → VideoCut: { type: "utubeflow:received", count }
  * Returns true while linked.
  */
-export function useVideoCutOpener(kind: "short" | "video", onClips: (clips: CutClip[]) => void, goTo: (kind: "short" | "video") => void) {
+export function useVideoCutOpener(kind: "short" | "video", onClips: (clips: CutClip[], from?: string) => void, goTo: (kind: "short" | "video") => void) {
   /** The partner's name while linked ("VideoCut", "Video Maker"), null otherwise. */
   const [linked, setLinked] = useState<string | null>(null);
 
@@ -88,9 +89,10 @@ export function useVideoCutOpener(kind: "short" | "video", onClips: (clips: CutC
         if (!clips.length) return;
         const target = data.kind === "short" || data.kind === "video" ? data.kind : kind;
         if (target === kind) {
-          onClips(clips);
+          onClips(clips, partner.name);
         } else {
           pendingClips = clips;
+          pendingFrom = partner.name;
           goTo(target);
         }
       }

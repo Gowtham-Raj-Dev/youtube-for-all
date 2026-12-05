@@ -8,7 +8,7 @@ import { StudioFrame } from "./Cut";
 export default function MakerPage() {
   return (
     <StudioFrame
-      partner={{ name: "Video Maker", src: `${VIDEOMAKER_URL}/editor/?embed=utubeflow`, prefix: "videomaker", origin: new URL(VIDEOMAKER_URL).origin }}
+      partner={{ name: "Video Maker", src: `${VIDEOMAKER_URL}/create/?embed=utubeflow`, prefix: "videomaker", origin: new URL(VIDEOMAKER_URL).origin }}
     />
   );
 }

@@ -311,14 +311,16 @@ export default function UploadPage({ kind }: { kind: ItemKind }) {
 
   // Clips cut in VideoCut arrive here, ready to schedule like any picked files.
   const onCutClips = useCallback(
-    (clips: CutClip[]) => {
+    (clips: CutClip[], from = "VideoCut") => {
       setCutterOpen(false);
       addFiles(
         clips.map((c) => c.file),
         clips.map((c) => c.title),
         clips.map((c) => c.description || ""),
       );
-      toast("ok", `${clips.length} clip${clips.length > 1 ? "s" : ""} from VideoCut added with titles & descriptions.`);
+      const what = from === "VideoCut" ? `clip${clips.length > 1 ? "s" : ""}` : `video${clips.length > 1 ? "s" : ""}`;
+      toast("ok", `${clips.length} ${what} from ${from} added with title & description. Pick Upload now or a time below.`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [viaAutopilot],
@@ -330,7 +332,7 @@ export default function UploadPage({ kind }: { kind: ItemKind }) {
   const videoCutLinked = useVideoCutOpener(kind, onCutClips, goToKind);
   useEffect(() => {
     const pending = takePendingVideoCutClips();
-    if (pending) onCutClips(pending);
+    if (pending) onCutClips(pending.clips, pending.from);
     const studio = takeStudioClips();
     if (studio) onCutClips(studio);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -360,7 +362,7 @@ export default function UploadPage({ kind }: { kind: ItemKind }) {
       {videoCutLinked && (
         <div className="mb-6">
           <Alert tone="ok" title={`Connected to ${videoCutLinked}`}>
-            Keep this tab open. Videos you send from {videoCutLinked} with <b>Send to UTubeFlow</b> land in this upload list.
+            Keep this tab open. Videos you send from {videoCutLinked} land in this upload list with their title and description — then press Upload.
           </Alert>
         </div>
       )}

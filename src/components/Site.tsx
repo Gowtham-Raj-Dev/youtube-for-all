@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowUpRight, Box, Clapperboard, Download, Film, Gamepad2, Gauge, Globe, Images, Link2, Menu, RefreshCw, Scissors, Smartphone, Sparkles, User, X } from "lucide-react";
+import { ArrowUpRight, AudioLines, Box, Clapperboard, Download, Film, Gamepad2, Gauge, Globe, Images, Link2, Menu, RefreshCw, Scissors, Smartphone, Sparkles, User, X } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { HeartButton } from "./HeartButton";
 import { ContactLinks } from "./ContactLinks";
@@ -27,6 +27,7 @@ export const PLATFORMS = [
   { name: "ILoveConvert", text: "Free online file, image & developer tools", href: "https://iloveconvert.codelove.in", icon: RefreshCw },
   { name: "Webly – Website Tools", text: "Free website tools: analytics, SEO audit & site checks", href: "https://webly.codelove.in", icon: Gauge },
   { name: "Minisites – Small Website", text: "Free small website builder", href: "https://minisites.codelove.in", icon: Globe },
+  { name: "Noise Remover", text: "Free AI noise remover & audio tools", href: "https://noiseremover.codelove.in", icon: AudioLines },
 ];
 
 export function CodeLoveLogo({ className }: { className?: string }) {

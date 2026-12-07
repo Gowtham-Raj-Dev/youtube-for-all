@@ -28,6 +28,8 @@ export const PLATFORMS = [
   { name: "Webly – Website Tools", text: "Free website tools: analytics, SEO audit & site checks", href: "https://webly.codelove.in", icon: Gauge },
   { name: "Minisites – Small Website", text: "Free small website builder", href: "https://minisites.codelove.in", icon: Globe },
   { name: "Noise Remover", text: "Free AI noise remover & audio tools", href: "https://noiseremover.codelove.in", icon: AudioLines },
+  { name: "Audio to Text", text: "Free audio & video to text with timestamps: Tamil, Tanglish, English", href: "https://audiototext.codelove.in", icon: AudioLines },
+  { name: "Audio Translator", text: "Free Tamil audio & video to English text, subtitles and voice", href: "https://audiotranslator.codelove.in", icon: AudioLines },
 ];
 
 export function CodeLoveLogo({ className }: { className?: string }) {

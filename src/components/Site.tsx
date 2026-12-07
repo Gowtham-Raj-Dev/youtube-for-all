@@ -24,7 +24,7 @@ export const PLATFORMS = [
   { name: "Free Java Games", text: "Old Java phone games, free in your browser", href: "https://javaplay.codelove.in", icon: Smartphone },
   { name: "VOLTARC Arcade", text: "3,000+ instant HTML5 & 3D browser games", href: "https://voltarc.codelove.in", icon: Gamepad2 },
   { name: "Satisfying Video Maker", text: "Physics simulations & ASMR video studio", href: "https://satisfying-video-maker.codelove.in", icon: Sparkles },
-  { name: "ILoveConvert", text: "Free online file, image & developer tools", href: "https://iloveconvert.codelove.in", icon: RefreshCw },
+  { name: "Toolkit – Free Online Tools", text: "Free online file, image & developer tools", href: "https://toolkit.codelove.in", icon: RefreshCw },
   { name: "Webly – Website Tools", text: "Free website tools: analytics, SEO audit & site checks", href: "https://webly.codelove.in", icon: Gauge },
   { name: "Minisites – Small Website", text: "Free small website builder", href: "https://minisites.codelove.in", icon: Globe },
   { name: "Noise Remover", text: "Free AI noise remover & audio tools", href: "https://noiseremover.codelove.in", icon: AudioLines },

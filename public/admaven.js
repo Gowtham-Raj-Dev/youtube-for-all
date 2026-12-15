@@ -3,8 +3,8 @@
    Loads after the page has finished loading; never inside another site's frame or with ?ads=off.
    The Floater sits at the bottom of the screen on phones and computers (AdMaven's default is the top right). */
 (function () {
-  var ENABLED = false;
-  var POP = { on: true, zone: '1740436' };
+  var ENABLED = true;
+  var POP = { on: false, zone: '1740436' };
   var FLOATER = { on: true, zone: '1740437' };
 
   if (!ENABLED || window.top !== window.self || /[?&]ads=off/.test(location.search)) return;

@@ -135,6 +135,7 @@
       ]
     },
     "/community": {
+      "noindex": true,
       "title": "Community Messages | UTubeFlow — Feedback & Ideas",
       "description": "Share feedback, YouTube scheduling ideas, or bug reports on the UTubeFlow community page and get replies from Gowtham.",
       "h1": "UTubeFlow Community Messages",

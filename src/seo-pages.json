@@ -3,7 +3,7 @@
   "keywords": "free youtube automation, youtube automation free, free youtube automation tool, youtube automation, utubeflow, youtube scheduler free, schedule youtube videos free, youtube shorts scheduler, bulk upload youtube videos, auto upload youtube videos, youtube auto upload, free automation platform, youtube automation software free, codelove",
   "public": {
     "/": {
-      "title": "Free YouTube Automation — Schedule Shorts | UTubeFlow",
+      "title": "Free YouTube Automation & Shorts Scheduler | CodeLove",
       "description": "UTubeFlow is a 100% free YouTube automation tool. Bulk upload and schedule YouTube videos and Shorts; Autopilot posts on time, PC off.",
       "h1": "Free YouTube Automation — Upload once. Post every day.",
       "body": "UTubeFlow by CodeLove is a free YouTube automation tool for every creator. Bulk upload 100+ YouTube videos and Shorts, pick daily time slots, and Autopilot publishes them on schedule from your own Google account — even when your computer is off. No plans, no payments, no credit card: free YouTube automation using your own free YouTube API quota and Google Drive.",
@@ -141,6 +141,180 @@
       "h1": "UTubeFlow Community Messages",
       "body": "Share feature suggestions, feedback, and bug reports for UTubeFlow. Replies from Gowtham appear directly on this page.",
       "more": []
+    },
+    "/youtube-shorts-scheduler": {
+      "label": "YouTube Shorts scheduler",
+      "title": "Free YouTube Shorts Scheduler – Post Daily | CodeLove",
+      "description": "Schedule YouTube Shorts for free. Add a week of vertical videos at once, pick daily times and Autopilot posts them, even when your PC is off.",
+      "h1": "Free YouTube Shorts scheduler",
+      "body": "Add your Shorts in one go, choose the times you want to post each day, and UTubeFlow gives every Short the next free time.",
+      "more": [
+        {
+          "h2": "How to schedule YouTube Shorts",
+          "p": "Open Upload Shorts and select one or many vertical 9:16 videos, up to 3 minutes each. Check the title of each one, choose Schedule and add them. UTubeFlow fills your daily time slots in order, for example 9 AM and 6 PM, and skips times that are already taken."
+        },
+        {
+          "h2": "How is this different from YouTube Studio?",
+          "p": "YouTube Studio can schedule a Short for free too, but you set the date and time of each video by hand. UTubeFlow is useful when you have many Shorts: you set the daily times once, and the whole batch is spread over the coming days."
+        },
+        {
+          "h2": "#Shorts and shape checks",
+          "p": "UTubeFlow checks the shape and length of each file before it goes out, and can add #Shorts to the description when it is missing. A wide video or one that is too long is found before it is posted in the wrong place."
+        },
+        {
+          "h2": "How many Shorts should you post a day?",
+          "p": "One good Short a day that you can keep up is better than five for a week and then nothing. The free YouTube API quota allows about 6 uploads a day through UTubeFlow, which is more than most channels need."
+        },
+        {
+          "h2": "Does my computer have to stay on?",
+          "p": "Not with Autopilot. Your Shorts wait in your own Google Drive, and a script in your own Google account uploads them before their time. Keep the page open only while the files are being copied to Drive."
+        }
+      ]
+    },
+    "/bulk-upload-youtube-videos": {
+      "label": "Bulk upload YouTube videos",
+      "title": "Bulk Upload YouTube Videos Free & Schedule | CodeLove",
+      "description": "Bulk upload YouTube videos for free. Select 10 or 100 files, edit the titles, and let them go out on your daily schedule from your own Google account.",
+      "h1": "Bulk upload YouTube videos for free",
+      "body": "Select many videos at once, check the titles in one list, and let UTubeFlow post them over the next days or weeks.",
+      "more": [
+        {
+          "h2": "How bulk upload works",
+          "p": "Choose all your files together. UTubeFlow makes a title from each file name, and you can edit every title and description in the list. Tags, category and other details are shared by the whole batch, so you type them only once."
+        },
+        {
+          "h2": "Name your files first",
+          "p": "A file called how-to-fix-a-slow-phone.mp4 becomes the title 'how to fix a slow phone'. If you name your files well when you export them, there is very little left to type for a batch of 50 videos."
+        },
+        {
+          "h2": "Why 100 videos do not go live in one day",
+          "p": "YouTube gives every Google Cloud project a daily quota, which allows about 6 uploads a day. UTubeFlow works within that. At 3 videos a day, a batch of 100 lasts a little over a month, and you do not have to come back each day."
+        },
+        {
+          "h2": "Where are the videos kept?",
+          "p": "They wait in a private folder in your own Google Drive, which has 15 GB free. UTubeFlow can see only the files it created there. After a video is on YouTube, its file is moved to the Drive trash by default, so your space is not used up."
+        },
+        {
+          "h2": "Can I add a thumbnail to each video?",
+          "p": "Custom thumbnails are added when you upload one long video at a time. For a batch, set the thumbnails later in YouTube Studio."
+        }
+      ]
+    },
+    "/schedule-youtube-videos-free": {
+      "label": "Schedule YouTube videos free",
+      "title": "Schedule YouTube Videos Free – Daily Slots | CodeLove",
+      "description": "Schedule YouTube videos for free with daily time slots. Set your posting times once and every new video takes the next free one. No paid plan.",
+      "h1": "Schedule YouTube videos for free",
+      "body": "Set your posting times once. Each video you add takes the next free time, so your channel keeps a steady routine.",
+      "more": [
+        {
+          "h2": "Set your daily time slots",
+          "p": "In Settings, add the times you want to post, such as 12:00 and 18:30. New videos take the next free slot in your own time zone. For one special video you can skip the slots and choose an exact date and time."
+        },
+        {
+          "h2": "Which time is best to post?",
+          "p": "It depends on your viewers. In YouTube Studio, open Analytics, then Audience, and look at when your viewers are on YouTube. Post an hour or two before the busiest time. If your channel is new and shows no data, choose one time and keep it for a month."
+        },
+        {
+          "h2": "What happens at the publish time?",
+          "p": "The video is uploaded early as private and booked with YouTube's own scheduling. YouTube makes it public at the time you chose, so a slow internet connection at that minute does not matter."
+        },
+        {
+          "h2": "See and change the plan",
+          "p": "The Schedule and Queue pages show what is going out and when. You can fix a title or move a video before it is posted."
+        },
+        {
+          "h2": "What does it cost?",
+          "p": "UTubeFlow has no paid plan. You connect your own free Google Cloud project, which takes about 8 minutes the first time. Each step has a link to the right page, and you do not need to write code."
+        }
+      ]
+    },
+    "/auto-upload-youtube-videos": {
+      "label": "Auto upload YouTube videos",
+      "title": "Auto Upload Videos to YouTube Free, PC Off | CodeLove",
+      "description": "Auto upload videos to YouTube for free, even with your PC off. Autopilot runs in your own Google account and posts from your own Google Drive.",
+      "h1": "Auto upload videos to YouTube, even with your PC off",
+      "body": "Autopilot is a small script in your own Google account. It takes videos from your queue and uploads them to your channel before their time.",
+      "more": [
+        {
+          "h2": "How auto upload works",
+          "p": "When you add videos, they are copied to a private folder in your Google Drive. Autopilot checks the queue every 30 minutes and uploads the videos that are due within a day. YouTube then makes each one public at its exact time."
+        },
+        {
+          "h2": "Set it up once",
+          "p": "First connect your YouTube channel, then turn on Autopilot: allow Google Drive, create the script and activate it. UTubeFlow opens the right Google page for each step. The Check connection button tests every part and tells you what to fix."
+        },
+        {
+          "h2": "Why is it free?",
+          "p": "There is no UTubeFlow server uploading your videos. The work is done by Google's free Apps Script, Drive and YouTube API in your own account, so there is nothing to charge for."
+        },
+        {
+          "h2": "Can it upload files already in my Drive?",
+          "p": "No. UTubeFlow has permission to see only the files it created, not the rest of your Drive. Add the videos through UTubeFlow and it puts them in the right folder."
+        },
+        {
+          "h2": "What if an upload fails?",
+          "p": "The video is marked as failed in your queue with the reason. The usual causes are a permission that has expired or a daily quota that is used up. Look at your channel now and then, and keep a copy of your videos."
+        }
+      ]
+    },
+    "/faceless-youtube-automation": {
+      "label": "Faceless YouTube automation",
+      "title": "Free Faceless YouTube Automation Tools | CodeLove",
+      "description": "Run a faceless YouTube channel with free tools: turn a script into a video, cut Shorts and schedule posts. Includes what YouTube allows for ad income.",
+      "h1": "Free faceless YouTube automation",
+      "body": "Make videos without showing your face, then schedule them. The video maker, the Shorts cutter and the scheduler are all inside UTubeFlow.",
+      "more": [
+        {
+          "h2": "What can be automated and what cannot",
+          "p": "Uploading, scheduling and cutting are repeated jobs, and a tool can do them for you. The idea, the facts and the script are what people watch for. Keep those your own, because they decide whether a channel grows."
+        },
+        {
+          "h2": "Make a video from a script",
+          "p": "Open Video Maker inside UTubeFlow, write your script, and get a cartoon video with AI voices, lip sync and captions. You can send the finished video to Ready to Post and give it a time."
+        },
+        {
+          "h2": "What YouTube says about mass-made videos",
+          "p": "YouTube does not pay for repetitive or mass-produced videos under its monetization rules. A channel that uploads the same template with small changes can be refused. Give every video its own topic, research and point of view. When realistic scenes are made or changed with AI, YouTube asks you to say so while uploading."
+        },
+        {
+          "h2": "Faceless ideas that need real work",
+          "p": "Explain how a machine works, retell local history from good sources, teach a school topic with drawings, compare tools you have used, or record your screen while you solve a problem. All of these work with a voice and pictures only."
+        },
+        {
+          "h2": "Will it earn money on its own?",
+          "p": "No tool can promise that. UTubeFlow saves you the time spent on uploading. Views and income depend on your videos and on YouTube's review of your channel."
+        }
+      ]
+    },
+    "/long-video-to-youtube-shorts": {
+      "label": "Long video to YouTube Shorts",
+      "title": "Long Video to YouTube Shorts Free & Schedule | CodeLove",
+      "description": "Turn a long video into YouTube Shorts for free: cut it into vertical clips, then schedule one a day. Cutting and scheduling happen in one place.",
+      "h1": "Turn a long video into scheduled YouTube Shorts",
+      "body": "Cut a podcast, class or gameplay video into vertical clips and schedule them, without moving files between different apps.",
+      "more": [
+        {
+          "h2": "From one video to a week of Shorts",
+          "p": "Open Video Cut inside UTubeFlow and add your long video. Split it into parts, make the frame vertical and send the clips. They arrive in Ready to Post, where you check the titles and choose the times."
+        },
+        {
+          "h2": "Choose parts that make sense alone",
+          "p": "A good clip starts with a question or a surprise and ends when the answer is given. Equal cuts of 60 seconds are quick, but they often stop in the middle of a sentence. Move the start and end of each part so that someone who never saw the full video can follow it."
+        },
+        {
+          "h2": "Lead people to the full video",
+          "p": "In YouTube Studio you can add a related video to a Short, which links it to the long one. Post the clips on different days, so each one has time to be found."
+        },
+        {
+          "h2": "Is the long video uploaded for cutting?",
+          "p": "No. Video Cut works on your own computer inside the browser. Only the finished clips are copied to your Google Drive, and only if you use Autopilot."
+        },
+        {
+          "h2": "Use videos you own",
+          "p": "Cut your own recordings, or videos you have clear permission to use. Clips of other people's shows or streams can get a copyright claim, even when they are short."
+        }
+      ]
     }
   }
 }

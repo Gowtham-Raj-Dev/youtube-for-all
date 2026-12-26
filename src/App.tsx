@@ -27,6 +27,7 @@ import Contact from "./pages/Contact";
 import Community from "./pages/Community";
 import Admin from "./pages/Admin";
 import Channels from "./pages/Channels";
+import UsePage, { USE_PAGES } from "./pages/UsePage";
 
 /** "/" on the custom domain, "/youtube-for-all" on <user>.github.io (set in index.html). */
 const BASENAME = ((window as { __BASE__?: string }).__BASE__ ?? "/").replace(/\/$/, "") || "/";
@@ -119,6 +120,9 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/community" element={<Community />} />
             <Route path="/channels" element={<Channels />} />
+            {USE_PAGES.map((p) => (
+              <Route key={p.path} path={p.path} element={<UsePage path={p.path} />} />
+            ))}
             <Route element={<RequireAuth />}>
               <Route element={<Layout />}>
                 <Route path="/dashboard" element={<Dashboard />} />

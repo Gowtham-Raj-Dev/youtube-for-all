@@ -29,6 +29,7 @@ import { creatorsLabel, useCreatorStats } from "../lib/community";
 import { useReveal } from "../lib/useReveal";
 import { SiteFooter, SiteHeader } from "../components/Site";
 import { Button, cx } from "../components/ui";
+import { PopularUses } from "./UsePage";
 
 /** The setup walkthrough on the CodeLove channel, per language. */
 const TUTORIALS = {
@@ -600,6 +601,10 @@ export default function Home() {
             {FAQ.map(([q, a]) => (
               <FaqItem key={q} q={q} a={a} />
             ))}
+          </div>
+          <div className="mt-12">
+            <h3 className="mb-4 text-lg font-bold">Popular uses</h3>
+            <PopularUses />
           </div>
         </div>
       </section>

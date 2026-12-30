@@ -122,10 +122,10 @@
       "title": "Contact UTubeFlow — Free YouTube Automation Support",
       "description": "Contact the UTubeFlow team for help with scheduled uploads, bugs, feature ideas, data deletion or copyright and abuse reports. Email support@codelove.in.",
       "h1": "Contact UTubeFlow",
-      "body": "Questions, bugs, feature ideas or a failed upload? Email support@codelove.in with your channel name and the video details.",
+      "body": "Questions, bugs, feature ideas or a failed upload? Send a message with the contact form, or email support@codelove.in with your channel name and the video details.",
       "more": [
         {
-          "h2": "What to include in your email",
+          "h2": "What to include in your message",
           "p": "For a failed or late upload, send your channel name, the video title and the time it should have posted. Failed uploads are often caused by an expired Google permission or a used-up daily YouTube API quota, so mention any error message you saw in UTubeFlow."
         },
         {
@@ -133,14 +133,6 @@
           "p": "To delete your UTubeFlow data, or to report copyright problems or abuse, email support@codelove.in from the Google account connected to your channel."
         }
       ]
-    },
-    "/community": {
-      "noindex": true,
-      "title": "Community Messages | UTubeFlow — Feedback & Ideas",
-      "description": "Share feedback, YouTube scheduling ideas, or bug reports on the UTubeFlow community page and get replies from Gowtham.",
-      "h1": "UTubeFlow Community Messages",
-      "body": "Share feature suggestions, feedback, and bug reports for UTubeFlow. Replies from Gowtham appear directly on this page.",
-      "more": []
     },
     "/youtube-shorts-scheduler": {
       "label": "YouTube Shorts scheduler",

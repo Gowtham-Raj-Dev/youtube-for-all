@@ -65,7 +65,7 @@ function render(path, page) {
   html = setMeta(html, "name", "twitter:description", page.description);
   // The FAQ and the setup-guide videos belong to the home page only (that's where they are).
   if (path !== "/") html = html.replace(/<!--faq:start-->[\s\S]*?<!--faq:end-->/, "").replace(/<!--videos:start-->[\s\S]*?<!--videos:end-->/, "");
-  // "noindex": true in seo-pages.json keeps a thin page (e.g. the community board) out of Google and the sitemap.
+  // "noindex": true in seo-pages.json keeps a thin page out of Google and the sitemap.
   if (page.noindex) html = html.replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, follow"');
   return html;
 }

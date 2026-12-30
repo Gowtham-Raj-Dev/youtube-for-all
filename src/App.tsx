@@ -24,7 +24,6 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Community from "./pages/Community";
 import Admin from "./pages/Admin";
 import Channels from "./pages/Channels";
 import UsePage, { USE_PAGES } from "./pages/UsePage";
@@ -118,7 +117,7 @@ export default function App() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/community" element={<Community />} />
+            <Route path="/community" element={<Navigate to="/contact" replace />} />
             <Route path="/channels" element={<Channels />} />
             {USE_PAGES.map((p) => (
               <Route key={p.path} path={p.path} element={<UsePage path={p.path} />} />

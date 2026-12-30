@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowUpRight, AudioLines, Box, Clapperboard, Download, Film, Gamepad2, Gauge, Globe, Images, Link2, Menu, RefreshCw, Scissors, Smartphone, Sparkles, User, X } from "lucide-react";
+import { AudioLines, Box, Clapperboard, Download, Film, Gamepad2, Gauge, Globe, Images, Link2, Menu, RefreshCw, Scissors, Smartphone, Sparkles, User, X } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { HeartButton } from "./HeartButton";
 import { ContactLinks } from "./ContactLinks";
@@ -65,7 +65,7 @@ const NAV = [
   ["Autopilot", "/#autopilot"],
   ["FAQ", "/#faq"],
   ["Channels", "/channels"],
-  ["Community", "/community"],
+  ["Contact", "/contact"],
 ];
 
 /** Fixed, glassy top bar for the public pages. Pages add `pt-16` (its height) themselves. */
@@ -149,31 +149,30 @@ export function SiteFooter() {
               <li><Link to="/about" className="text-muted hover:text-fg">About</Link></li>
               <li><Link to="/privacy" className="text-muted hover:text-fg">Privacy</Link></li>
               <li><Link to="/terms" className="text-muted hover:text-fg">Terms</Link></li>
-              <li><Link to="/community" className="text-muted hover:text-fg">Community</Link></li>
               <li><Link to="/contact" className="text-muted hover:text-fg">Contact</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12">
+        {/* CodeLove network with the logo beside it, same as every CodeLove site */}
+        <div className="mt-12 grid gap-10 border-t border-line pt-8 lg:grid-cols-[1fr_240px] lg:items-start">
+          <div>
           <h3 className="text-xs font-semibold tracking-wider text-faint uppercase">CodeLove network</h3>
-          {/* Flex, not grid, so a short last row sits centered. */}
-          <ul className="mt-4 flex flex-wrap justify-center gap-3">
-            {PLATFORMS.map(({ name, text, href, icon: Icon }) => (
-              <li key={name} className="w-full sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]">
-                <a href={href} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-xl border border-line bg-card p-3 transition hover:-translate-y-0.5 hover:border-accent/40">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
-                    <Icon className="size-4.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold">{name}</span>
-                    <span className="block truncate text-xs text-muted">{text}</span>
-                  </span>
-                  <ArrowUpRight className="size-4 shrink-0 text-faint transition group-hover:text-accent" />
-                </a>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-3 lg:grid-cols-4">
+            {PLATFORMS.map(({ name, text, href }) => (
+              <li key={name}>
+                <a href={href} title={text} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">{name}</a>
               </li>
             ))}
           </ul>
+          </div>
+          <div className="max-w-[240px]">
+            <CodeLoveLogo className="h-12" />
+            {/* What CodeLove is, in one line — same text on every CodeLove site. */}
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.
+            </p>
+          </div>
         </div>
 
         <div className="mt-12 flex flex-col-reverse items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
@@ -182,15 +181,6 @@ export function SiteFooter() {
             <span>·</span>
             <MadeBy />
             <span className="hidden sm:inline">· Not affiliated with YouTube or Google</span>
-          </span>
-          <span className="flex flex-col items-center gap-1.5 text-xs text-faint sm:items-end">
-            <span className="flex items-center gap-2.5">
-              A product of <CodeLoveLogo className="h-7" />
-            </span>
-            {/* What CodeLove is, in one line — same text on every CodeLove site. */}
-            <span className="max-w-xs text-center sm:text-right">
-              Free web tools, apps and games for creators, students and developers.
-            </span>
           </span>
         </div>
       </div>
